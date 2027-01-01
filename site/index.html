@@ -84,13 +84,18 @@
 
         <section id="installation" class="doc-section" data-search="install installation debian ubuntu rocky linux rpm deb ufw firewall github packages setup">
           <div class="section-kicker">01 / GET STARTED</div><h2>Install FlashVM<span class="heading-dot">.</span></h2>
-          <p class="section-lede">Set up a dedicated test host, then install an experimental package. No Go toolchain is required on the target host.</p>
+          <p class="section-lede">FlashVM does not yet have a public GitHub Release. For now, a maintainer or tester must build the experimental packages from source before installing them.</p>
+          <div class="callout note"><strong>No public download yet</strong><p>There is currently no published release package or installer to download from this project. The steps below describe how to build the files yourself; they do not represent a production-ready release.</p></div>
           <div class="callout caution"><strong>Before you begin</strong><p>Use a Linux x86-64 host with systemd, KVM and <code>/dev/kvm</code>. If the host is itself a VM, enable nested virtualization. The operator needs sudo; root and the operator are trusted. Review firewall and host changes before setup.</p></div>
-          <h3>1. Get the matching files</h3><p>Obtain the matching RPM or DEB package, installer and checksum file from a trusted source. Availability depends on the project's published releases; the checksums detect corruption, not publisher identity.</p>
-          <a class="text-link" href="https://github.com/daniel148148/FlashVM/releases">Browse project releases ↗</a>
-          <h3>2. Run the installer</h3><p>Put the matching files in the same directory and replace <code>VERSION</code> with the version you downloaded.</p>
-          <pre><code>sudo bash ./install-flashvm-VERSION --check
-sudo bash ./install-flashvm-VERSION</code></pre>
+          <h3>1. Build the packages from source</h3><p>On a Linux x86-64 build machine, install Go 1.24 or newer and nFPM 2.49.2. The build also needs internet access, Bash, curl, tar and sha256sum. Review the source and <a href="https://github.com/daniel148148/FlashVM/blob/main/BUILDING.md">build guide</a> before running it.</p>
+          <pre><code>git clone https://github.com/daniel148148/FlashVM.git
+cd FlashVM
+FLASHVM_PACKAGE_VERSION=0.1.0-alpha.13 NFPM=/absolute/path/to/nfpm bash packaging/build.sh</code></pre>
+          <p>The script creates a DEB, an RPM, an installer and a checksum file in <code>dist/</code>. It downloads the pinned Firecracker archive and checks its recorded digest. Replace the nFPM path and version as appropriate. The files are unsigned; checksums detect corruption, not publisher identity.</p>
+          <h3>2. Run the installer on a fresh test host</h3><p>On the target, keep the installer, matching package and its checksum file together. The target host does not need Go. This example uses the version built above:</p>
+          <pre><code>cd dist
+sudo bash ./install-flashvm-0.1.0-alpha.13 --check
+sudo bash ./install-flashvm-0.1.0-alpha.13</code></pre>
           <p>The installer selects the DEB or RPM for the host, installs dependencies, starts firewalld, and runs setup. Review the full <a href="https://github.com/daniel148148/FlashVM/blob/main/INSTALL.md">installation guide</a>: the clean-host installer and upgrade paths remain experimental.</p>
           <div class="callout note"><strong>Already using UFW?</strong><p>The installer refuses active UFW because FlashVM uses firewalld and modifies host networking. Review the conflict with your firewall administrator; do not disable an existing firewall blindly.</p></div>
           <h3>3. Check the host</h3><pre><code>flashvm doctor
