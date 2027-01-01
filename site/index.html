@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn to build, run, and manage Firecracker microVMs with FlashVM.">
+  <meta name="theme-color" content="#102831">
+  <title>FlashVM Docs — MicroVMs, made approachable</title>
+  <link rel="icon" href="assets/flashvm-logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="FlashVM documentation home">
+      <img src="assets/flashvm-logo.png" alt="" width="42" height="42">
+      <span>flash<span>vm</span><small> / docs</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="version"><span></span> ALPHA DOCUMENTATION</span>
+      <a class="github-link" href="https://github.com/daniel148148/FlashVM">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menu <span aria-hidden="true">☰</span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="search-wrap">
+        <label for="search" class="sr-only">Search documentation sections</label>
+        <span aria-hidden="true" class="search-icon">⌕</span>
+        <input id="search" type="search" placeholder="Search docs" autocomplete="off">
+        <kbd>/</kbd>
+      </div>
+      <p class="search-status" role="status" aria-live="polite"></p>
+      <nav class="nav-groups">
+        <p class="nav-title">GET STARTED</p>
+        <a class="nav-link active" href="#overview"><span>◈</span> Introduction</a>
+        <a class="nav-link" href="#installation"><span>⌘</span> Installation</a>
+        <a class="nav-link" href="#quickstart"><span>↗</span> Quick start</a>
+        <p class="nav-title">CORE CONCEPTS</p>
+        <a class="nav-link" href="#images"><span>▧</span> Images &amp; tags</a>
+        <a class="nav-link" href="#flashfile"><span>≡</span> The Flashfile</a>
+        <a class="nav-link" href="#machines"><span>▣</span> Manage VMs</a>
+        <p class="nav-title">BUILD WITH FLASHVM</p>
+        <a class="nav-link" href="#sandbox"><span>◇</span> AI sandbox</a>
+        <a class="nav-link" href="#sharing"><span>⇄</span> Project sharing</a>
+        <a class="nav-link" href="#security"><span>⌑</span> Security model</a>
+        <a class="nav-link" href="#troubleshooting"><span>?</span> Troubleshooting</a>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Built for curious builders<br><small>Open source · Apache 2.0</small></div>
+    </aside>
+
+    <main id="main">
+      <article class="content">
+        <section id="overview" class="doc-section hero" data-search="introduction overview microvm firecracker kvm isolation architecture">
+          <div class="eyebrow"><span class="tiny-mark"></span> THE FLASHVM HANDBOOK <span class="eyebrow-line"></span> 01 / INTRODUCTION</div>
+          <div class="hero-grid">
+            <div>
+              <h1>Small VMs.<br><em>Big possibilities.</em></h1>
+              <p class="hero-lede">Build, launch, and explore Firecracker microVMs without assembling the infrastructure by hand.</p>
+              <div class="hero-actions"><a class="button primary" href="#quickstart">Start building <span>↗</span></a><a class="button secondary" href="#installation">Installation guide <span>→</span></a></div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="visual-cross cross-one">✳</div><div class="visual-cross cross-two">✳</div>
+              <div class="visual-logo"><img src="assets/flashvm-logo.png" alt=""></div>
+              <div class="visual-label label-top"><span class="status-dot"></span> VM READY</div>
+              <div class="visual-label label-bottom">ISOLATED BY DESIGN <span>↗</span></div>
+            </div>
+          </div>
+          <div class="hero-rule"><span>YOUR STARTING POINT FOR FLASHVM</span><span>SCROLL TO EXPLORE ↓</span></div>
+          <div class="intro-grid">
+            <div><div class="section-kicker">WELCOME TO THE DOCS</div><h2>Less setup.<br>More building.</h2></div>
+            <div><p>FlashVM is an experimental Linux CLI for building and running Firecracker microVMs. Use familiar commands to prepare base images, build from a recipe, and manage the VM lifecycle.</p><p>Unlike a container, each microVM runs its own guest kernel on KVM. FlashVM brings image, network, and sharing workflows together around that foundation.</p></div>
+          </div>
+          <div class="callout caution"><strong>Experimental software</strong><p>FlashVM is alpha software for a trusted single operator on a dedicated test host. It is not independently audited or a guarantee of absolute isolation. Read the <a href="#security">security model</a> before running untrusted workloads.</p></div>
+          <div class="feature-grid">
+            <a href="#images" class="feature-card"><span class="feature-icon">▧</span><span class="card-number">01</span><h3>Start with an image</h3><p>Prepare a supported base and build something of your own.</p><span class="card-link">EXPLORE IMAGES ↗</span></a>
+            <a href="#flashfile" class="feature-card"><span class="feature-icon">≡</span><span class="card-number">02</span><h3>Write a Flashfile</h3><p>Describe the packages and startup command your VM needs.</p><span class="card-link">LEARN THE FORMAT ↗</span></a>
+            <a href="#sandbox" class="feature-card"><span class="feature-icon">◇</span><span class="card-number">03</span><h3>Bring your agent</h3><p>Choose network access and an optional read-only project share.</p><span class="card-link">EXPLORE SANDBOX ↗</span></a>
+          </div>
+        </section>
+
+        <section id="installation" class="doc-section" data-search="install installation debian ubuntu rocky linux rpm deb ufw firewall github packages setup">
+          <div class="section-kicker">01 / GET STARTED</div><h2>Install FlashVM<span class="heading-dot">.</span></h2>
+          <p class="section-lede">Set up a dedicated test host, then install an experimental package. No Go toolchain is required on the target host.</p>
+          <div class="callout caution"><strong>Before you begin</strong><p>Use a Linux x86-64 host with systemd, KVM and <code>/dev/kvm</code>. If the host is itself a VM, enable nested virtualization. The operator needs sudo; root and the operator are trusted. Review firewall and host changes before setup.</p></div>
+          <h3>1. Get the matching files</h3><p>Obtain the matching RPM or DEB package, installer and checksum file from a trusted source. Availability depends on the project's published releases; the checksums detect corruption, not publisher identity.</p>
+          <a class="text-link" href="https://github.com/daniel148148/FlashVM/releases">Browse project releases ↗</a>
+          <h3>2. Run the installer</h3><p>Put the matching files in the same directory and replace <code>VERSION</code> with the version you downloaded.</p>
+          <pre><code>sudo bash ./install-flashvm-VERSION --check
+sudo bash ./install-flashvm-VERSION</code></pre>
+          <p>The installer selects the DEB or RPM for the host, installs dependencies, starts firewalld, and runs setup. Review the full <a href="https://github.com/daniel148148/FlashVM/blob/main/INSTALL.md">installation guide</a>: the clean-host installer and upgrade paths remain experimental.</p>
+          <div class="callout note"><strong>Already using UFW?</strong><p>The installer refuses active UFW because FlashVM uses firewalld and modifies host networking. Review the conflict with your firewall administrator; do not disable an existing firewall blindly.</p></div>
+          <h3>3. Check the host</h3><pre><code>flashvm doctor
+flashvm image sources</code></pre>
+          <p>Package installation was tested in Debian 12, Ubuntu 24.04 and Rocky Linux 9 containers. Real VM lifecycle testing has also been performed on Rocky and Debian 13 hosts; Ubuntu host VM lifecycle remains unverified.</p>
+        </section>
+
+        <section id="quickstart" class="doc-section" data-search="quickstart first vm pull run ssh stop remove">
+          <div class="section-kicker">02 / GET STARTED</div><h2>Your first microVM<span class="heading-dot">.</span></h2>
+          <p class="section-lede">Start with a supported base image, create a VM, and connect over SSH.</p>
+          <div class="steps">
+            <div class="step"><span>01</span><div><h3>Prepare the base</h3><p>This downloads and prepares the Debian base. It needs internet access, sudo, and sufficient disk space.</p><pre><code>flashvm image pull debian13:base
+flashvm images</code></pre></div></div>
+            <div class="step"><span>02</span><div><h3>Create and connect</h3><p>Run uses an image already in the local store. It does not pull an arbitrary OCI image.</p><pre><code>flashvm run debian13:base --name my-vm --memory-mib 512
+flashvm ps
+flashvm ssh my-vm</code></pre></div></div>
+            <div class="step"><span>03</span><div><h3>When you're done</h3><p>Exit the guest shell, then stop the VM. Starting it again preserves its private disk.</p><pre><code>flashvm stop my-vm
+flashvm start my-vm
+flashvm stop my-vm
+flashvm rm my-vm</code></pre></div></div>
+          </div>
+        </section>
+
+        <section id="images" class="doc-section" data-search="image images pull list tag digest remove delete base debian ubuntu alpine">
+          <div class="section-kicker">03 / CORE CONCEPTS</div><h2>Images &amp; tags<span class="heading-dot">.</span></h2>
+          <p class="section-lede">An image is a starting point. A VM gets its own private disk derived from that image.</p>
+          <div class="term-card"><div><small>IMAGE REFERENCE</small><strong>debian13<span>:</span>base</strong></div><p>The part before the colon is the image name; the part after it is the tag. A tag is a label, not proof of what is inside the image.</p></div>
+          <h3>Discover and inspect</h3><pre><code>flashvm image sources
+flashvm image pull debian13:base
+flashvm image pull ubuntu24:base
+flashvm image pull alpine325:base
+flashvm images
+flashvm images --json</code></pre>
+          <p><code>flashvm images</code> shows tags, digests, and recorded origins such as <code>base</code>, <code>built</code>, <code>imported</code>, or <code>unknown</code>. Recorded origin is useful metadata, not an independent inspection of installed packages or the guest OS. Built images can also record their parent tag and digest.</p>
+          <p>Use <code>flashvm ssh NAME</code> to inspect a running guest, for example with <code>cat /etc/os-release</code> and the distribution's package tools. Existing tags can point to a different image than their names suggest.</p>
+          <h3>Remove a tag</h3><pre><code>flashvm image rm example:v1</code></pre><p>FlashVM checks image usage before removal. Use <code>flashvm image prune</code> to remove untagged, unused image data.</p>
+          <div class="callout note"><strong>About base images</strong><p>Debian 13, Ubuntu 24.04 and Alpine 3.25 are supported automatic bases. Rocky is an experimental host, but automatic Rocky guest preparation is not currently offered. Alpine uses OpenRC and does not support the current project-sharing workflow.</p></div>
+        </section>
+
+        <section id="flashfile" class="doc-section" data-search="flashfile recipe build from run copy cmd entrypoint memory image">
+          <div class="section-kicker">04 / CORE CONCEPTS</div><h2>Write a Flashfile<span class="heading-dot">.</span></h2>
+          <p class="section-lede">A small recipe for turning a base into a reusable image.</p>
+          <p>Create a file named <code>Flashfile</code> in your project directory:</p>
+          <pre><code>FROM debian13:base
+RUN apt-get update &amp;&amp; DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends sshfs netcat-openbsd
+RUN mkdir -p /workspace
+ENTRYPOINT ["/bin/sh", "-c"]
+CMD ["echo 'FlashVM started'; exec sleep infinity"]</code></pre>
+          <p>Then build and list the result:</p><pre><code>flashvm build -f Flashfile -t example:v1 --memory-mib 512
+flashvm images</code></pre>
+          <div class="table-wrap"><table><thead><tr><th>Instruction</th><th>What it does</th></tr></thead><tbody>
+            <tr><td><code>FROM</code></td><td>Select the base image tag.</td></tr><tr><td><code>RUN</code></td><td>Run a shell command inside the temporary build VM.</td></tr><tr><td><code>COPY</code></td><td>Copy one regular file from the build context to an absolute guest path.</td></tr><tr><td><code>ENTRYPOINT</code></td><td>Set the executable and fixed arguments as a JSON array.</td></tr><tr><td><code>CMD</code></td><td>Set the command or default arguments as a JSON array.</td></tr>
+          </tbody></table></div>
+          <p><code>COPY</code> does not support directories, globs, symlinks, parent traversal or paths containing spaces. Shell-form <code>CMD</code> and <code>ENTRYPOINT</code> are not supported. A missing supported base can be prepared automatically during build.</p>
+        </section>
+
+        <section id="machines" class="doc-section" data-search="vm machines lifecycle run ps stop start rm ssh memory state stale">
+          <div class="section-kicker">05 / CORE CONCEPTS</div><h2>Manage your VMs<span class="heading-dot">.</span></h2>
+          <p class="section-lede">Each VM has an identity, a private disk, and its own guest kernel.</p>
+          <pre><code>flashvm ps
+flashvm ps --json
+flashvm ssh my-vm
+flashvm ssh my-vm -- cat /etc/os-release
+flashvm stop my-vm
+flashvm start my-vm
+flashvm rm my-vm</code></pre>
+          <p>Set memory at creation with <code>--memory-mib</code>. Build memory is configured separately with the same flag on <code>flashvm build</code>. Removing a stopped VM removes that VM's private disk; it does not remove the source image.</p>
+          <div class="callout note"><strong>After a host reboot</strong><p>VMs do not automatically restart. A saved VM can appear as <code>STALE</code>; use <code>flashvm start NAME</code> to recover it. <code>READY</code> reflects recorded state and is not a live SSH or guest-health check.</p></div>
+        </section>
+
+        <section id="sandbox" class="doc-section" data-search="ai agent sandbox offline network none internet read only share-ro project guard">
+          <div class="section-kicker">06 / BUILD WITH FLASHVM</div><h2>A workspace for agents<span class="heading-dot">.</span></h2>
+          <p class="section-lede">Choose the access your agent needs. Start with a prepared image and an explicit network setting.</p>
+          <pre><code>flashvm sandbox run example:v1 \
+  --name agent-lab \
+  --network none \
+  --share-ro /home/dani/my-project \
+  --memory-mib 1024
+
+flashvm sandbox inspect agent-lab
+flashvm ssh agent-lab</code></pre>
+          <p>Choose <code>--network internet</code> for the managed online network or <code>--network none</code> to block outbound traffic while retaining host-to-guest management SSH. <code>--share-ro</code> requests a read-only project share at <code>/workspace</code>; omit it to start without a FlashVM-managed project share.</p>
+          <div class="callout caution"><strong>Understand the boundary</strong><p>FlashVM holds its managed workload until the share is connected. Other guest services can start independently. The sandbox is persistent, not disposable, and <code>inspect</code> shows recorded settings rather than live firewall or mount health. Multiple simultaneous failures and hostile guest behavior have not been fully validated.</p></div>
+          <p>The offline/share combination was exercised on a Rocky test host, including a host reboot and removal of individual firewall tables. Use a compatible systemd guest image with <code>sshfs</code>, <code>nc</code>, a configured workload and an initially empty <code>/workspace</code>.</p>
+        </section>
+
+        <section id="sharing" class="doc-section" data-search="sharing project directory read write readonly workspace sshfs agent guard">
+          <div class="section-kicker">07 / BUILD WITH FLASHVM</div><h2>Share a project<span class="heading-dot">.</span></h2>
+          <p class="section-lede">Make a host directory available inside a compatible guest.</p>
+          <div class="table-wrap"><table><thead><tr><th>Method</th><th>Access</th><th>Timing</th></tr></thead><tbody><tr><td><code>sandbox run --share-ro</code></td><td>Read-only</td><td>Configured during sandbox creation</td></tr><tr><td><code>share enable</code></td><td>Read / write</td><td>Attached to an existing running VM</td></tr></tbody></table></div>
+          <pre><code>flashvm share enable my-vm --source /home/dani/my-project
+flashvm ssh my-vm
+ls /workspace</code></pre>
+          <p>A read/write share lets guest processes modify or delete host files in that directory. The share guard periodically checks the connection and attempts to stop the managed workload if it detects a failure; detection is not instantaneous, and guest root can interfere with guest-side controls.</p>
+          <p>There is currently no command to permanently disable a configured share or change its source on an existing VM. When enabling a share separately, an image's startup workload may already have run.</p>
+        </section>
+
+        <section id="security" class="doc-section" data-search="security jailer firecracker root password network key trust isolation malware">
+          <div class="section-kicker">08 / BUILD WITH FLASHVM</div><h2>Know your boundaries<span class="heading-dot">.</span></h2>
+          <p class="section-lede">Isolation is a system of layers, not a promise of zero risk.</p>
+          <div class="security-grid"><div><span>01</span><h3>MicroVM</h3><p>Firecracker runs a guest with its own kernel and a private VM disk.</p></div><div><span>02</span><h3>Jailer</h3><p>A per-VM identity and jail restrict the Firecracker process in the tested configuration.</p></div><div><span>03</span><h3>Network</h3><p>Managed rules control connectivity; the host firewall remains part of the trust boundary.</p></div></div>
+          <p>FlashVM assumes a trusted local operator and administrator. It is not an independently audited multi-tenant sandbox. The suspicious-file lab and its cleanup workflow are unfinished and must not be used for malware analysis.</p>
+          <h3>Guest accounts</h3><p><code>flashvm ssh NAME</code> connects as guest root using a host operator key. Built-in base preparation removes the root password and disables SSH password authentication; console behavior can differ. The unencrypted operator key is reused across the operator's VMs and must be protected.</p>
+          <a class="text-link" href="https://github.com/daniel148148/FlashVM/blob/main/SECURITY.md">Read the full security policy ↗</a>
+        </section>
+
+        <section id="troubleshooting" class="doc-section" data-search="troubleshooting doctor logs image not found alpine stale fail firewall share">
+          <div class="section-kicker">09 / REFERENCE</div><h2>When things get stuck<span class="heading-dot">.</span></h2>
+          <div class="faq"><details><summary>The image tag does not exist <span>+</span></summary><p>Run <code>flashvm images</code> to see local tags. Pull a supported base with <code>flashvm image pull</code> or build your Flashfile before running the resulting tag.</p></details>
+          <details><summary>The guest is not the OS I expected <span>+</span></summary><p>A tag is just a label. Connect to the VM and run <code>cat /etc/os-release</code>; inspect the image origin and the Flashfile used to create it.</p></details>
+          <details><summary>The share does not start <span>+</span></summary><p>Check the host and guest prerequisites: systemd guest, <code>sshfs</code>, <code>nc</code>, a configured workload, an empty <code>/workspace</code>, and host user-systemd lingering. Alpine OpenRC is not supported for this workflow.</p></details>
+          <details><summary>Where can I find diagnostic information? <span>+</span></summary><p>Start with <code>flashvm doctor</code> and <code>flashvm ps</code>. Installation and operation logs are host-owned and may contain sensitive details; review them before sharing. Follow the error message and the full installation guide rather than blindly retrying setup.</p></details></div>
+          <div class="bottom-cta"><div><span>KEEP EXPLORING</span><h3>Built something interesting?</h3><p>Follow development, review the code, or contribute on GitHub.</p></div><a class="button light" href="https://github.com/daniel148148/FlashVM">View the project ↗</a></div>
+        </section>
+        <footer class="footer"><span>© FlashVM contributors · Apache 2.0</span><span>Made for the journey, not just the destination. <a href="#overview">Back to top ↑</a></span></footer>
+      </article>
+      <aside class="right-rail" aria-label="On this page"><div>ON THIS PAGE</div><a href="#overview">Introduction</a><a href="#quickstart">Quick start</a><a href="#flashfile">Flashfile</a><a href="#sandbox">AI sandbox</a><a href="#security">Security model</a><div class="rail-note"><span>✳</span><p>New around here?<br><a href="#installation">Start with installation →</a></p></div></aside>
+    </main>
+  </div>
+</body>
+</html>
